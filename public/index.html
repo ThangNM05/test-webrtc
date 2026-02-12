@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Smart Printer - Transfer files seamlessly between your computer and mobile device via WebRTC">
+  <title>Smart Printer — File Transfer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+  <div class="app" id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header__logo">🖨️</div>
+      <div>
+        <h1 class="header__title">Smart Printer</h1>
+        <p class="header__subtitle">Peer-to-peer file transfer</p>
+      </div>
+    </header>
+
+    <!-- Connection Status -->
+    <div class="status-bar" id="statusBar">
+      <span class="status-dot status-dot--waiting" id="statusDot"></span>
+      <span class="status-text" id="statusText">Initializing...</span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Left: Upload & File List -->
+      <div>
+        <!-- Upload Zone -->
+        <div class="card">
+          <div class="card__header">
+            <span class="card__title">📤 Outgoing Files</span>
+            <span class="card__badge" id="fileCount">0</span>
+          </div>
+          <div class="card__body">
+            <div class="upload-zone upload-zone--disabled" id="uploadZone">
+              <span class="upload-zone__icon">☁️</span>
+              <p class="upload-zone__text">Drag & drop files here, or click to browse</p>
+              <p class="upload-zone__hint">Connect a mobile device first to start transferring</p>
+              <input type="file" class="upload-zone__input" id="fileInput" multiple>
+            </div>
+
+            <!-- File Queue -->
+            <div class="file-list" id="fileList">
+              <!-- Files will be dynamically added here -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: QR Code -->
+      <div>
+        <div class="card" id="qrCard">
+          <div class="card__header">
+            <span class="card__title">📱 Connect Mobile</span>
+          </div>
+          <div class="card__body">
+            <div class="qr-section" id="qrSection">
+              <p class="qr-section__label">Scan this QR code to connect</p>
+              <div class="qr-section__canvas" id="qrCanvas">
+                <div class="skeleton" style="width: 200px; height: 200px;"></div>
+              </div>
+              <div class="qr-section__pool-id" id="poolIdDisplay">Loading...</div>
+            </div>
+            <!-- Connected state (hidden by default) -->
+            <div class="connected-info" id="connectedInfo" style="display:none;">
+              <div class="connected-info__icon">✅</div>
+              <div class="connected-info__title">Device Connected</div>
+              <div class="connected-info__subtitle">You can now transfer files</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- QR Code Library (qrcode-generator - browser-native) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <!-- App Scripts -->
+  <script src="/js/constants.js"></script>
+  <script src="/js/webrtc.js"></script>
+  <script src="/js/web-app.js"></script>
+</body>
+
+</html>

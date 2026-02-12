@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Smart Printer Mobile - Receive files from your computer instantly">
+    <title>Smart Printer — Mobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        /* Mobile-specific overrides */
+        .app {
+            max-width: 600px;
+            padding-bottom: 80px;
+        }
+
+        .main-content {
+            grid-template-columns: 1fr;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app" id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header__logo">📱</div>
+            <div>
+                <h1 class="header__title">Smart Printer</h1>
+                <p class="header__subtitle">Mobile Receiver</p>
+            </div>
+        </header>
+
+        <!-- Connection Status -->
+        <div class="status-bar" id="statusBar">
+            <span class="status-dot" id="statusDot"></span>
+            <span class="status-text" id="statusText">Initializing...</span>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Scanner / Connect Section -->
+            <div class="card" id="connectCard">
+                <div class="card__header">
+                    <span class="card__title">🔗 Connect to Computer</span>
+                </div>
+                <div class="card__body">
+                    <div class="scanner-section" id="scannerSection">
+                        <p class="scanner-section__instruction">
+                            Scan the QR code on your computer screen, or enter the pool ID manually
+                        </p>
+
+                        <!-- QR Scanner -->
+                        <div class="scanner-section__video-container" id="videoContainer">
+                            <video class="scanner-section__video" id="scannerVideo" playsinline autoplay></video>
+                            <div class="scanner-section__overlay"></div>
+                        </div>
+
+                        <button class="btn btn--primary" id="startScanBtn" style="margin-bottom:16px;">
+                            📷 Start Camera Scan
+                        </button>
+
+                        <div class="divider">or enter pool ID</div>
+
+                        <!-- Manual Input -->
+                        <div class="manual-input">
+                            <input type="text" class="manual-input__field" id="poolIdInput" placeholder="Enter Pool ID"
+                                maxlength="8" autocomplete="off">
+                            <button class="btn btn--primary" id="joinBtn">Join</button>
+                        </div>
+                    </div>
+
+                    <!-- Connected state (hidden by default) -->
+                    <div class="connected-info" id="connectedInfo" style="display:none;">
+                        <div class="connected-info__icon">✅</div>
+                        <div class="connected-info__title">Connected to Computer</div>
+                        <div class="connected-info__subtitle">Waiting for files...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Received Files -->
+            <div class="card" id="receivedCard" style="display:none;">
+                <div class="card__header">
+                    <span class="card__title">📥 Received Files</span>
+                    <span class="card__badge" id="receivedCount">0</span>
+                </div>
+                <div class="card__body">
+                    <div class="received-files__grid" id="receivedFilesList">
+                        <!-- Files will appear here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display:none;">
+                <div class="empty-state__icon">📭</div>
+                <p class="empty-state__text">No files received yet. Files sent from the computer will appear here
+                    automatically.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- QR Scanner Library (jsQR) -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <!-- App Scripts -->
+    <script src="/js/constants.js"></script>
+    <script src="/js/webrtc.js"></script>
+    <script src="/js/mobile-app.js"></script>
+</body>
+
+</html>

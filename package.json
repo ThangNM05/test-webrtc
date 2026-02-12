@@ -1,0 +1,21 @@
+{
+  "name": "li006-smart-printer-web",
+  "version": "1.0.0",
+  "description": "Smart Printer - P2P file transfer between web and mobile via WebRTC",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "qrcode": "^1.5.4",
+    "uuid": "^13.0.0",
+    "ws": "^8.19.0"
+  }
+}
